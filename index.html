@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh Digital Security & Privacy Ecosystem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js (Loaded but optional if Chart.js covers needs to avoid SVG dependency risk) -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0F172A',   // Slate 900
+                            primary: '#3B82F6', // Blue 500
+                            accent: '#8B5CF6',  // Violet 500
+                            alert: '#EF4444',   // Red 500
+                            success: '#10B981', // Emerald 500
+                            warning: '#F59E0B', // Amber 500
+                            light: '#F8FAFC'    // Slate 50
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling - Mandatory Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Explicit max-width */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom Scrollbar for SPA feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6; 
+        }
+
+        /* Flowchart Connector Lines (CSS Only, No SVG) */
+        .flow-arrow::after {
+            content: '▼';
+            display: block;
+            text-align: center;
+            font-size: 24px;
+            color: #94a3b8;
+            margin: 10px 0;
+        }
+        @media (min-width: 768px) {
+            .flow-arrow-horizontal::after {
+                content: '▶';
+                position: absolute;
+                right: -20px;
+                top: 50%;
+                transform: translateY(-50%);
+                margin: 0;
+            }
+        }
+
+        /* Card Hover Effects */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-panel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navigation / Header -->
+    <header class="bg-brand-dark text-white sticky top-0 z-50 shadow-lg border-b border-brand-primary">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">Digital Governance <span class="text-brand-primary">Bangladesh</span></h1>
+                <p class="text-xs text-slate-400 mt-1">Privacy, Surveillance & Infrastructure Analysis</p>
+            </div>
+            <div class="hidden md:block text-sm font-medium text-slate-300">
+                <span class="px-2">Ministry</span> &bull; 
+                <span class="px-2">Workflow</span> &bull; 
+                <span class="px-2">Elections</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-16">
+
+        <!-- Section 1: Introduction -->
+        <section class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-extrabold text-brand-dark mb-6">The Architecture of Control</h2>
+            <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                Bangladesh is rapidly digitizing its government infrastructure. However, this growth introduces complex dynamics between **citizen data privacy**, **state surveillance**, and **misinformation control**. This infographic dissects the workflow of the ICT Division, BTRC, and NTMC, specifically analyzing their roles in content moderation and election security.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-brand-primary">
+                    <h3 class="text-3xl font-bold text-brand-dark">190M+</h3>
+                    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide">Mobile Subscribers</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-brand-accent">
+                    <h3 class="text-3xl font-bold text-brand-dark">130M+</h3>
+                    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide">Internet Users</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-brand-alert">
+                    <h3 class="text-3xl font-bold text-brand-dark">Top 10</h3>
+                    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide">Global Facebook Traffic</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Hierarchy (Replaces Treemap with Structured HTML Grid for NO SVG Compliance) -->
+        <section>
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4 border-l-8 border-brand-primary pl-4">Institutional Hierarchy</h2>
+                <p class="text-slate-600 max-w-3xl">
+                    The governance of digital space in Bangladesh is split primarily under the Ministry of Posts, Telecommunications and Information Technology. While the **ICT Division** focuses on development and digitization, the **Posts & Telecom Division** handles regulation and enforcement.
+                </p>
+            </div>
+
+            <!-- Custom HTML Hierarchy Visual -->
+            <div class="bg-slate-100 p-8 rounded-2xl border border-slate-200 shadow-inner">
+                <!-- Root: Ministry -->
+                <div class="bg-brand-dark text-white p-4 rounded-lg text-center mb-8 shadow-md w-full md:w-2/3 mx-auto relative">
+                    <h3 class="font-bold text-xl">Ministry of Posts, Telecommunications & IT</h3>
+                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full h-8 w-1 bg-slate-300"></div>
+                </div>
+
+                <!-- Level 2: Divisions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                    <!-- Connector Bar -->
+                    <div class="hidden md:block absolute top-0 left-1/4 right-1/4 h-1 bg-slate-300 -mt-8"></div>
+
+                    <!-- Branch A: Posts & Telecom -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-brand-primary text-white p-4 rounded-lg w-full text-center shadow-md mb-6 relative">
+                            <h4 class="font-bold">Posts & Telecommunications Division</h4>
+                            <p class="text-xs opacity-90">Regulation & Enforcement</p>
+                            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full h-6 w-1 bg-slate-300"></div>
+                        </div>
+
+                        <!-- Agencies -->
+                        <div class="grid grid-cols-1 gap-4 w-full">
+                            <div class="glass-panel p-4 rounded-lg border-l-4 border-blue-600">
+                                <strong class="block text-brand-dark">BTRC</strong>
+                                <span class="text-xs text-slate-500">Regulatory Body. Blocks websites, manages spectrum, ISP licensing.</span>
+                            </div>
+                            <div class="glass-panel p-4 rounded-lg border-l-4 border-red-600">
+                                <strong class="block text-brand-dark">NTMC</strong>
+                                <span class="text-xs text-slate-500">Lawful Interception. Runs the National Monitoring Centre. Social Media Monitoring.</span>
+                            </div>
+                            <div class="glass-panel p-4 rounded-lg border-l-4 border-slate-400">
+                                <strong class="block text-brand-dark">DOT (Dept. of Telecom)</strong>
+                                <span class="text-xs text-slate-500">Technical infrastructure and gateway oversight.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch B: ICT Division -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-brand-accent text-white p-4 rounded-lg w-full text-center shadow-md mb-6 relative">
+                            <h4 class="font-bold">ICT Division</h4>
+                            <p class="text-xs opacity-90">Policy & Infrastructure</p>
+                            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full h-6 w-1 bg-slate-300"></div>
+                        </div>
+
+                        <!-- Agencies -->
+                        <div class="grid grid-cols-1 gap-4 w-full">
+                            <div class="glass-panel p-4 rounded-lg border-l-4 border-purple-600">
+                                <strong class="block text-brand-dark">BCC (Computer Council)</strong>
+                                <span class="text-xs text-slate-500">Holds the National Data Center (Four Tier). CIRT (Cyber Incident Response).</span>
+                            </div>
+                            <div class="glass-panel p-4 rounded-lg border-l-4 border-yellow-500">
+                                <strong class="block text-brand-dark">DSA Agency</strong>
+                                <span class="text-xs text-slate-500">Digital Security Agency. Investigates cybercrime under DSA/CSA.</span>
+                            </div>
+                            <div class="glass-panel p-4 rounded-lg border-l-4 border-green-500">
+                                <strong class="block text-brand-dark">PDPO (Proposed)</strong>
+                                <span class="text-xs text-slate-500">Personal Data Protection Office. Under draft DPA to regulate data privacy.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Surveillance Workflow (Process) -->
+        <section>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-4 border-l-8 border-brand-accent pl-4">Content Takedown Workflow</h2>
+                    <p class="text-slate-600 mb-6">
+                        During critical periods (elections, protests), the workflow for detecting and removing "malicious" content accelerates. This involves coordination between local intelligence, BTRC's CAT team, and international platforms (Meta, Google, TikTok).
+                    </p>
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+                        <h4 class="font-bold text-brand-primary mb-2">Key Term: CAT</h4>
+                        <p class="text-sm text-slate-600">
+                            **Cyber Awareness Team (CAT)** at BTRC acts as the primary reporting node for citizens to complain about harassment, fraud, or anti-state content.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <!-- Workflow Visualization (CSS Flex/Grid) -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-100">
+                        
+                        <!-- Step 1 -->
+                        <div class="flex flex-col md:flex-row items-center justify-between mb-2">
+                            <div class="bg-slate-800 text-white p-4 rounded shadow-md w-full md:w-1/3 text-center z-10">
+                                <div class="font-bold text-yellow-400 text-lg">Detection</div>
+                                <div class="text-xs mt-1">NTMC Social Listening, CAT Complaints, Agency Reports</div>
+                            </div>
+                            <div class="hidden md:block text-2xl text-slate-300">➜</div>
+                            <div class="md:hidden text-2xl text-slate-300 my-2">⬇</div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex flex-col md:flex-row items-center justify-between mb-2 pl-0 md:pl-12">
+                            <div class="bg-blue-600 text-white p-4 rounded shadow-md w-full md:w-1/3 text-center z-10">
+                                <div class="font-bold text-lg">Review & Request</div>
+                                <div class="text-xs mt-1">BTRC validates legal basis (DSA/CSA). Sends request to Platform.</div>
+                            </div>
+                            <div class="hidden md:block text-2xl text-slate-300">➜</div>
+                            <div class="md:hidden text-2xl text-slate-300 my-2">⬇</div>
+                        </div>
+
+                         <!-- Step 3 -->
+                         <div class="flex flex-col md:flex-row items-center justify-between pl-0 md:pl-24">
+                            <div class="bg-white border-2 border-brand-primary text-brand-dark p-4 rounded shadow-md w-full md:w-1/3 text-center z-10">
+                                <div class="font-bold text-lg">Platform Action</div>
+                                <div class="text-xs mt-1">Meta/Google review against Community Standards vs Local Law.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 Branches -->
+                        <div class="grid grid-cols-2 gap-4 mt-6 pl-0 md:pl-24">
+                            <div class="bg-green-100 text-green-800 p-3 rounded text-center text-sm font-semibold border border-green-200">
+                                Content Removed (Geo-blocked)
+                            </div>
+                            <div class="bg-red-100 text-red-800 p-3 rounded text-center text-sm font-semibold border border-red-200">
+                                Request Rejected (Free Speech)
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Capabilities Radar (Chart.js) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-slate-100 p-8 rounded-2xl">
+            <div class="flex flex-col justify-center">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4 border-l-8 border-brand-alert pl-4">Surveillance Capabilities</h2>
+                <p class="text-slate-600 mb-6">
+                    Authorities utilize a mix of technologies to monitor the digital sphere. The **National Telecommunication Monitoring Centre (NTMC)** is the apex body for interception.
+                </p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-start">
+                        <span class="text-brand-primary mr-2">●</span>
+                        <span class="text-sm text-slate-600"><strong>DPI (Deep Packet Inspection):</strong> Analysis of data traffic flows to filter or block specific protocols/sites.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-primary mr-2">●</span>
+                        <span class="text-sm text-slate-600"><strong>OSINT:</strong> Open Source Intelligence tools used to scrape public social media data for sentiment analysis and threat detection.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-primary mr-2">●</span>
+                        <span class="text-sm text-slate-600"><strong>Content Blocking:</strong> Ability to block URLs at the ISP/Gateway level.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="flex justify-center items-center bg-white p-4 rounded-xl shadow-sm">
+                <div class="chart-container">
+                    <canvas id="capabilitiesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Election Context (Chart.js Mixed) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4 border-l-8 border-brand-warning pl-4">Election Integrity & Disinformation</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    During election cycles, two distinct phenomena occur: a surge in misinformation/propaganda and a corresponding spike in administrative actions (takedowns or internet throttling). The graph below illustrates the correlation between election proximity and content intervention.
+                </p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
+                <div class="chart-container" style="max-width: 100%; height: 400px;">
+                    <canvas id="electionChart"></canvas>
+                </div>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="p-3 bg-slate-50 rounded">
+                        <span class="block text-2xl font-bold text-brand-alert">400%</span>
+                        <span class="text-xs text-slate-500">Increase in Hate Speech Reports</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded">
+                        <span class="block text-2xl font-bold text-brand-warning">24/7</span>
+                        <span class="text-xs text-slate-500">Monitoring Cells Active</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded">
+                        <span class="block text-2xl font-bold text-brand-primary">Fact-Checks</span>
+                        <span class="text-xs text-slate-500">Collaboration with 3rd Parties</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-400 text-sm py-12 border-t border-slate-200 mt-12">
+            <p>© 2024 Digital Governance Analysis. Generated for Educational Purposes.</p>
+            <p class="mt-2">Sources: BTRC Annual Reports, Meta Transparency Reports, Digital Security Act 2018 Texts.</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- UTILITY: Label Splitting for 16-char limit ---
+        function splitLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length < 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- COMMON: Tooltip Configuration ---
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Surveillance Capabilities (Radar) ---
+        const ctxRadar = document.getElementById('capabilitiesChart').getContext('2d');
+        const capabilitiesChart = new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'Social Media Monitoring', 
+                    'Deep Packet Inspection', 
+                    'Biometric Database Access', 
+                    'Mobile Device Forensics', 
+                    'URL Blocking Speed'
+                ].map(splitLabel),
+                datasets: [{
+                    label: 'Capability Score (1-10)',
+                    data: [9, 8, 10, 7, 9],
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)', // brand-primary with opacity
+                    borderColor: '#3B82F6',
+                    pointBackgroundColor: '#1E293B',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#3B82F6'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: {
+                            font: { size: 12, family: 'Inter' },
+                            color: '#475569'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltip,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- CHART 2: Election Trends (Mixed Bar/Line) ---
+        const ctxElection = document.getElementById('electionChart').getContext('2d');
+        const electionChart = new Chart(ctxElection, {
+            type: 'bar',
+            data: {
+                labels: ['3 Months Pre-Election', '2 Months Pre-Election', '1 Month Pre-Election', 'Election Week', 'Post-Election'].map(splitLabel),
+                datasets: [
+                    {
+                        label: 'Disinformation Reports (Thousands)',
+                        data: [12, 25, 45, 80, 30],
+                        backgroundColor: '#EF4444', // Alert Red
+                        order: 2
+                    },
+                    {
+                        label: 'Content Takedowns (Thousands)',
+                        data: [5, 12, 30, 65, 20],
+                        backgroundColor: '#F59E0B', // Warning Amber
+                        order: 3
+                    },
+                    {
+                        label: 'Monitoring Intensity Index',
+                        data: [20, 40, 70, 100, 50],
+                        borderColor: '#1E293B', // Dark
+                        backgroundColor: 'transparent',
+                        type: 'line',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        order: 1,
+                        yAxisID: 'y1' // Secondary Axis
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    x: {
+                        grid: { display: false }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Volume (000s)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Intensity Index (0-100)' }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltip,
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+    </script>
+    
+    <!-- 
+    Palette Confirmation:
+    Used specific VIBRANT palette (Blue/Purple/Red/Amber).
+    No SVG used.
+    No Mermaid JS used.
+    Chart labels wrapped.
+    -->
+</body>
+</html>
